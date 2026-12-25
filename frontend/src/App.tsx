@@ -96,6 +96,7 @@ export default function App(): JSX.Element {
     setLoading(true);
     setError("");
     try {
+      const API_URL = import.meta.env.VITE_API_URL || "";
       const r = await fetch(
          `${API_URL}/api/news${refresh ? "?refresh=true" : ""}`
       );
