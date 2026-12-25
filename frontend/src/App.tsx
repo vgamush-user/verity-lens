@@ -95,7 +95,10 @@ export default function App(): JSX.Element {
     setLoading(true);
     setError("");
     try {
-      const r = await fetch("/api/news" + (refresh ? "?refresh=true" : ""));
+      const API_URL = import.meta.env.VITE_API_URL || "";
+      const r = await fetch(
+         `${API_URL}/api/news${refresh ? "?refresh=true" : ""}`
+      );
       if (!r.ok) throw new Error(`Request failed with status ${r.status}`);
       setData((await r.json()) as NewsResponse);
     } catch {
