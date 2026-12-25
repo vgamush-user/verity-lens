@@ -182,7 +182,13 @@ def fetch_one(feed):
 
 
 app = FastAPI(title="Verity Lens API")
-app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET"])
+app.add_middleware(CORSMiddleware,
+    allow_origins=[
+        "https://verity-lens.onrender.com"
+    ],
+    allow_methods=["GET"],
+    allow_headers=["*"]
+)
 _cache = {"t": 0, "data": None}
 TTL = 600
 
