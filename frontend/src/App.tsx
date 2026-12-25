@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ChangeEvent } from "react";
 import "./App.css";
 
+const API_URL = import.meta.env.VITE_API_URL || "";
 const REGIONS = ["All", "India", "International"];
 const GENRES = ["All", "Politics", "Tech", "Marketing", "Business", "Stocks", "Research", "Science", "General"] as const;
 const LANGS = ["All", "English", "Tamil", "Malayalam", "Hindi"];
@@ -95,7 +96,6 @@ export default function App(): JSX.Element {
     setLoading(true);
     setError("");
     try {
-      const API_URL = import.meta.env.VITE_API_URL || "";
       const r = await fetch(
          `${API_URL}/api/news${refresh ? "?refresh=true" : ""}`
       );
