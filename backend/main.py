@@ -184,7 +184,8 @@ def fetch_one(feed):
 app = FastAPI(title="Verity Lens API")
 app.add_middleware(CORSMiddleware,
     allow_origins=[
-        "https://verity-lens.onrender.com"
+        "https://verity-lens.onrender.com",
+        "http://localhost:5173",
     ],
     allow_methods=["GET"],
     allow_headers=["*"]
