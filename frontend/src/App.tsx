@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ChangeEvent } from "react";
 import "./App.css";
 
-const API_URL = import.meta.env.VITE_API_URL || "";
+const API_URL = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? "" : "https://verity-lens.onrender.com");
 const REGIONS = ["All", "India", "International"];
 const GENRES = ["All", "Politics", "Tech", "Marketing", "Business", "Stocks", "Research", "Science", "General"] as const;
 const LANGS = ["All", "English", "Tamil", "Malayalam", "Hindi"];
