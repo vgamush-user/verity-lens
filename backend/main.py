@@ -185,7 +185,7 @@ app = FastAPI(title="Verity Lens API")
 app.add_middleware(CORSMiddleware,
     allow_origins=[
         "https://verity-lens.onrender.com",
-        "http://localhost:5173",
+        "https://verity-lens-1.onrender.com",
     ],
     allow_methods=["GET"],
     allow_headers=["*"]
